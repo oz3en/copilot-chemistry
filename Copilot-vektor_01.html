@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌀 Vector Rotation Lab - Matematik A</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .glass-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .canvas-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        canvas {
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            cursor: crosshair;
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .value-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .info-box {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .formula {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            color: #764ba2;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #f0f0f0;
+        }
+
+        .stat-label {
+            color: #999;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            color: #667eea;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .color-original { background: #667eea; }
+        .color-rotated { background: #764ba2; }
+        .color-axis { background: #ddd; }
+    </style>
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <h1>🌀 Vector Rotation Lab</h1>
+            <p class="subtitle">Matematik A - Interaktiv vektorrotation</p>
+        </header>
+
+        <div class="content">
+            <div class="canvas-section">
+                <canvas id="vectorCanvas" width="400" height="400"></canvas>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color color-original"></div>
+                        <span>Original vektor</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color color-rotated"></div>
+                        <span>Roteret vektor</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>📍 Vektor X-komponent</label>
+                    <input type="range" id="vectorX" min="-5" max="5" step="0.1" value="3">
+                    <input type="number" id="vectorXInput" min="-5" max="5" step="0.1" value="3">
+                </div>
+
+                <div class="control-group">
+                    <label>📍 Vektor Y-komponent</label>
+                    <input type="range" id="vectorY" min="-5" max="5" step="0.1" value="2">
+                    <input type="number" id="vectorYInput" min="-5" max="5" step="0.1" value="2">
+                </div>
+
+                <div class="control-group">
+                    <label>🔄 Rotationsvinkel (grader)</label>
+                    <input type="range" id="rotation" min="0" max="360" step="1" value="0">
+                    <input type="number" id="rotationInput" min="0" max="360" step="1" value="0">
+                    <div class="value-display" id="angleDisplay">0°</div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="rotateBy45()">+45°</button>
+                    <button class="btn-primary" onclick="rotateBy90()">+90°</button>
+                </div>
+                <button class="btn-secondary" onclick="resetVisualization()">Nulstil</button>
+            </div>
+        </div>
+
+        <div class="stats" id="statsContainer">
+            <div class="stat-card">
+                <div class="stat-label">Original længde</div>
+                <div class="stat-value" id="originalLength">3.61</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Roteret længde</div>
+                <div class="stat-value" id="rotatedLength">3.61</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Original vektor</div>
+                <div class="stat-value" id="originalVector">(3.00, 2.00)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Roteret vektor</div>
+                <div class="stat-value" id="rotatedVector">(3.00, 2.00)</div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>📚 Om vektorrotation</h3>
+            <p>Når du roterer en vektor omkring origo med vinklen θ, beregnes den nye vektor således:</p>
+            <div class="formula">
+                x' = x·cos(θ) - y·sin(θ)<br>
+                y' = x·sin(θ) + y·cos(θ)
+            </div>
+            <p style="margin-top: 15px;">✨ Bemærk: Længden af vektoren forbliver uændret under rotation - det er en vigtig egenskab ved rotation!</p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('vectorCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const vectorXInput = document.getElementById('vectorXInput');
+        const vectorYInput = document.getElementById('vectorYInput');
+        const rotationInput = document.getElementById('rotationInput');
+        const vectorXSlider = document.getElementById('vectorX');
+        const vectorYSlider = document.getElementById('vectorY');
+        const rotationSlider = document.getElementById('rotation');
+
+        // Sync inputs and sliders
+        vectorXInput.addEventListener('input', (e) => {
+            vectorXSlider.value = e.target.value;
+            draw();
+        });
+
+        vectorYInput.addEventListener('input', (e) => {
+            vectorYSlider.value = e.target.value;
+            draw();
+        });
+
+        rotationInput.addEventListener('input', (e) => {
+            rotationSlider.value = e.target.value;
+            updateAngleDisplay();
+            draw();
+        });
+
+        vectorXSlider.addEventListener('input', (e) => {
+            vectorXInput.value = e.target.value;
+            draw();
+        });
+
+        vectorYSlider.addEventListener('input', (e) => {
+            vectorYInput.value = e.target.value;
+            draw();
+        });
+
+        rotationSlider.addEventListener('input', (e) => {
+            rotationInput.value = e.target.value;
+            updateAngleDisplay();
+            draw();
+        });
+
+        function updateAngleDisplay() {
+            const angle = parseFloat(rotationInput.value);
+            document.getElementById('angleDisplay').textContent = angle + '°';
+        }
+
+        function getVectorCoords() {
+            return {
+                x: parseFloat(vectorXInput.value),
+                y: parseFloat(vectorYInput.value)
+            };
+        }
+
+        function getRotationAngle() {
+            return parseFloat(rotationInput.value);
+        }
+
+        function rotateVector(x, y, angleDegrees) {
+            const angleRadians = (angleDegrees * Math.PI) / 180;
+            const cos = Math.cos(angleRadians);
+            const sin = Math.sin(angleRadians);
+
+            return {
+                x: x * cos - y * sin,
+                y: x * sin + y * cos
+            };
+        }
+
+        function getVectorLength(x, y) {
+            return Math.sqrt(x * x + y * y);
+        }
+
+        function updateStats() {
+            const v = getVectorCoords();
+            const angle = getRotationAngle();
+            const rotated = rotateVector(v.x, v.y, angle);
+
+            const originalLength = getVectorLength(v.x, v.y);
+            const rotatedLength = getVectorLength(rotated.x, rotated.y);
+
+            document.getElementById('originalLength').textContent = originalLength.toFixed(2);
+            document.getElementById('rotatedLength').textContent = rotatedLength.toFixed(2);
+            document.getElementById('originalVector').textContent = `(${v.x.toFixed(2)}, ${v.y.toFixed(2)})`;
+            document.getElementById('rotatedVector').textContent = `(${rotated.x.toFixed(2)}, ${rotated.y.toFixed(2)})`;
+        }
+
+        function draw() {
+            const v = getVectorCoords();
+            const angle = getRotationAngle();
+            const rotated = rotateVector(v.x, v.y, angle);
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 50;
+
+            // Draw grid
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            for (let i = -5; i <= 5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(centerX + i * scale, 0);
+                ctx.lineTo(centerX + i * scale, canvas.height);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(0, centerY + i * scale);
+                ctx.lineTo(canvas.width, centerY + i * scale);
+                ctx.stroke();
+            }
+
+            // Draw axes
+            ctx.strokeStyle = '#999';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+
+            // Draw axis labels
+            ctx.fillStyle = '#666';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('x', canvas.width - 15, centerY + 20);
+            ctx.textAlign = 'right';
+            ctx.fillText('y', centerX - 15, 15);
+
+            // Draw original vector
+            drawArrow(
+                centerX, centerY,
+                centerX + v.x * scale, centerY - v.y * scale,
+                '#667eea', 3
+            );
+
+            // Draw rotated vector
+            drawArrow(
+                centerX, centerY,
+                centerX + rotated.x * scale, centerY - rotated.y * scale,
+                '#764ba2', 2.5
+            );
+
+            // Draw rotation arc
+            if (angle > 0) {
+                drawArc(centerX, centerY, 60, 0, angle, '#667eea');
+            }
+
+            updateStats();
+        }
+
+        function drawArrow(fromX, fromY, toX, toY, color, width) {
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = width;
+
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.stroke();
+
+            // Arrow head
+            const headlen = 15;
+            const angle = Math.atan2(toY - fromY, toX - fromX);
+
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function drawArc(centerX, centerY, radius, startAngle, endAngle, color) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.5;
+
+            const startRad = (startAngle * Math.PI) / 180;
+            const endRad = (endAngle * Math.PI) / 180;
+
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, -startRad, -endRad, true);
+            ctx.stroke();
+
+            ctx.globalAlpha = 1.0;
+        }
+
+        function rotateBy45() {
+            let current = parseFloat(rotationInput.value);
+            current = (current + 45) % 360;
+            rotationInput.value = current;
+            rotationSlider.value = current;
+            updateAngleDisplay();
+            draw();
+        }
+
+        function rotateBy90() {
+            let current = parseFloat(rotationInput.value);
+            current = (current + 90) % 360;
+            rotationInput.value = current;
+            rotationSlider.value = current;
+            updateAngleDisplay();
+            draw();
+        }
+
+        function resetVisualization() {
+            vectorXInput.value = 3;
+            vectorYInput.value = 2;
+            rotationInput.value = 0;
+
+            vectorXSlider.value = 3;
+            vectorYSlider.value = 2;
+            rotationSlider.value = 0;
+
+            updateAngleDisplay();
+            draw();
+        }
+
+        // Initial draw
+        draw();
+    </script>
+</body>
+</html>
