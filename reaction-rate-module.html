@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate of Reactions Interactive Module</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin: 20px;}
+        h1 {text-align: center;}
+        .slider {margin: 10px 0;}
+        .result {margin-top: 20px;}
+    </style>
+</head>
+<body>
+    <h1>Understanding Reaction Rates</h1>
+    <p>This interactive module will help you learn about the factors affecting reaction rates, collision theory, and more!</p>
+    <h2>Factors Affecting Reaction Rates</h2>
+    <p>The rates of reactions can be affected by several factors including temperature, concentration, surface area, and the presence of catalysts.</p>
+
+    <h2>Interactive Demonstration</h2>
+    <label for="temperature">Temperature (°C): </label>
+    <input type="range" id="temperature" class="slider" min="0" max="100" value="25">
+    <span id="tempValue">25</span> °C<br>
+
+    <label for="concentration">Concentration (mol/L): </label>
+    <input type="range" id="concentration" class="slider" min="0" max="10" value="1">
+    <span id="concValue">1</span> mol/L<br>
+
+    <button onclick="calculateRate()">Calculate Reaction Rate</button>
+
+    <div class="result" id="result"></div>
+
+    <h2>Quiz</h2>
+    <p>What effect does increasing temperature have on reaction rate?</p>
+    <button onclick="checkAnswer('increase')">Increase</button>
+    <button onclick="checkAnswer('decrease')">Decrease</button>
+
+    <script>
+        function calculateRate() {
+            let temp = document.getElementById('temperature').value;
+            let conc = document.getElementById('concentration').value;
+            let rate = (temp * conc) / 100; // Simple hypothetical formula
+            document.getElementById('result').innerHTML = `Estimated Reaction Rate: ${rate.toFixed(2)}`;
+        }
+
+        function checkAnswer(answer) {
+            if (answer === 'increase') {
+                alert('Correct! Increasing temperature generally increases reaction rate.');
+            } else {
+                alert('Incorrect. Increasing temperature usually increases reaction rate.');
+            }
+        }
+
+        document.getElementById('temperature').oninput = function() {
+            document.getElementById('tempValue').textContent = this.value;
+        };
+        document.getElementById('concentration').oninput = function() {
+            document.getElementById('concValue').textContent = this.value;
+        };
+    </script>
+</body>
+</html>
